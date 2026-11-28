@@ -1,5 +1,9 @@
 # Expense submission and ordinary approval routing
 
+- **Status:** Draft — incomplete
+- **Spec owner:** Unassigned
+- **Revision:** 0.1
+
 ## Outcome
 
 An ordinary employee can submit an expense for approval, and the request is routed to that employee's manager without allowing that ordinary employee to approve it.
@@ -11,6 +15,10 @@ The original request asks for a complete expense approval workflow but supplies 
 ## Story
 
 As an ordinary employee, I want to submit an expense to my manager so that someone other than me can approve it.
+
+## Representative scenario
+
+Mina, a fictional ordinary employee, submits a client-lunch expense. The request goes to her manager, Rowan. Mina cannot approve the expense she submitted. The names are illustrative; they do not create product roles or policy.
 
 ## Scope
 
@@ -63,6 +71,8 @@ And the expense remains unapproved
 | An ordinary employee requester cannot approve the expense they submitted. | Unit | A deterministic permission check rejects the ordinary employee's self-approval and leaves the expense unapproved. |
 
 ## Open questions
+
+Who owns this specification? One accountable owner must be assigned before the draft can be approved or maintained.
 
 The source contains both of these rules:
 

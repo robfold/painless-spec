@@ -2,7 +2,7 @@
 
 흐릿한 기능 아이디어를 읽히는 기능 명세와 검증 가능한 행동 예시로 바꿉니다.
 
-Painless Spec은 사용자 관점의 기능 설명과 구체적인 예시 중심의 행동 발견을 결합합니다. Cucumber 의존성이나 거대한 PRD 체계가 아니라, 가벼운 작성 컨벤션이자 Codex skill입니다.
+Painless Spec은 사용자 관점의 기능 설명과 구체적인 예시 중심의 행동 발견을 결합합니다. Joel 원칙, BDD 관행, 자체 안전·검증 확장을 구분합니다. Cucumber 의존성이나 거대한 PRD 체계가 아니라, 가벼운 작성 컨벤션이자 Codex skill입니다.
 
 [English](README.md) | 한국어
 
@@ -23,6 +23,7 @@ Painless Spec은 사용자 관점의 기능 설명과 구체적인 예시 중심
 | Story, Rules, Examples, Questions 발견 | 확인된 사실과 빠진 결정·가정을 분리합니다 | 구현이나 QA 도중이 아니라 시작 전에 모호함을 발견할 수 있습니다 |
 | 명시적인 범위, 흐름, 예외, 실패 동작 | 흐릿한 요청을 검토 가능한 행동 조각으로 나눕니다 | 숨은 결정을 줄인 상태에서 업무를 추정하고 전달하고 일정에 넣을 수 있습니다 |
 | 검증 수준 맵 | 중요한 행동을 그것을 증명하는 가장 가벼운 근거와 연결합니다 | 모든 검사를 E2E 테스트로 만들지 않고도 완료 기준을 알 수 있습니다 |
+| 출처 대응표와 방법 경계 | 각 작성 규칙을 Joel, BDD, Painless Spec 확장으로 구분합니다 | 막연한 출처 표기를 믿지 않고 스킬의 판단 근거를 확인할 수 있습니다 |
 | 선택적 Given/When/Then을 쓰는 Markdown skill | Cucumber 의존성이나 프레임워크 전환 없이 작동합니다 | 이미 쓰는 도구 그대로 다음 기능 요청부터 시작할 수 있습니다 |
 
 실제 변화를 확인하세요: [모호한 기능 요청](examples/before.md) → [검토 가능한 기능 명세](examples/after.md).
@@ -39,7 +40,7 @@ Painless Spec은 사용자 관점의 기능 설명과 구체적인 예시 중심
 2. **Explain(설명)** — 결과와 맥락을 사용자 중심의 쉬운 언어로 적습니다.
 3. **Specify(명세)** — 범위, 행동, 규칙, 예시, 예외 상황, 실패 동작을 정의합니다.
 4. **Connect(연결)** — 중요한 행동을 적정 수준의 검증과 연결하고 기술 메모를 분리합니다.
-5. **Review(검토)** — 명확성, 모순, 완결성, 일정에 넣을 수 있는 범위인지 확인합니다.
+5. **Review(검토)** — 출처 정확성, 결정 완결성, 가독성, 개정 표시를 확인합니다.
 
 이 skill은 빠진 사실을 지어내거나, 모순을 조용히 한쪽으로 해석하거나, 너무 큰 묶음을 티켓 하나로 포장하거나, 사용자 행동과 구현 세부사항을 섞는 일을 거부합니다.
 
@@ -68,16 +69,36 @@ $write-painless-specs 이 비용 승인 요청을 검토 가능한 기능 명세
 
 Painless Spec은 Cucumber에 의존하지 않으며 특정 CLI, 웹앱, 프레임워크를 요구하지도 않습니다. Given/When/Then은 예시를 위한 선택적 표기일 뿐 런타임 선택이 아닙니다.
 
+## 방법의 출처
+
+스킬에 포함된 [출처 대응표](skills/write-painless-specs/references/source-map.md)는 방법의 경계를 다음과 같이 기록합니다.
+
+- Joel Spolsky: 사용자 관점 기능 명세, 단일 책임자, 시나리오, 비목표, 세부 결정, 살아 있는 개정, 읽히는 문장
+- Cucumber BDD: Story, Rules, Examples, Questions, 구체적 행동 예시, 선택적 Given/When/Then
+- Painless Spec 확장: 입력 근거 경계, 행동 조각 분리, 고위험 결정 보호, unit/integration/system/manual 검증 맵
+
+이 저장소는 원문을 요약하고 링크합니다. 원문 전문을 저장소에 복제하지 않지만, 소유자가 패키지 밖에 별도 로컬 아카이브를 둘 수 있습니다. 패키지 내용만 보고 별도 아카이브가 없다고 단정하면 안 됩니다. 제품 규칙은 사용자가 제공한 근거에서만 가져옵니다.
+
+방법이나 출처를 바꿀 때는 다음 검증을 실행합니다.
+
+```sh
+python3 skills/write-painless-specs/scripts/check_provenance.py --check-links
+python3 -m unittest skills/write-painless-specs/tests/test_check_provenance.py
+```
+
+일반적인 기능 명세 작성에는 이 명령이나 네트워크 접근이 필요하지 않습니다.
+
 ## 참고 자료
 
 - Joel Spolsky, [Painless Functional Specifications, Part 1: Why Bother?](https://www.joelonsoftware.com/2000/10/02/painless-functional-specifications-part-1-why-bother/)
 - Joel Spolsky, [Part 2: What's a Spec?](https://www.joelonsoftware.com/2000/10/03/painless-functional-specifications-part-2-whats-a-spec/)
 - Joel Spolsky, [Part 3: But... How?](https://www.joelonsoftware.com/2000/10/04/painless-functional-specifications-part-3-but-how/)
 - Joel Spolsky, [Part 4: Tips](https://www.joelonsoftware.com/2000/10/15/painless-functional-specifications-part-4-tips/)
+- Joel Spolsky, [WhatTimeIsIt.com Functional Specification](https://www.joelonsoftware.com/whattimeisit/)
 - Cucumber, [Behavior-Driven Development](https://cucumber.io/docs/bdd/)
 - Cucumber, [Example Mapping](https://cucumber.io/docs/bdd/example-mapping/)
 - Cucumber, [Writing better Gherkin](https://cucumber.io/docs/bdd/better-gherkin/)
-- Cucumber, [Gherkin Reference](https://cucumber.io/docs/gherkin/reference)
+- Cucumber, [Gherkin Reference](https://cucumber.io/docs/gherkin/reference/)
 
 ## 라이선스
 
